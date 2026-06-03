@@ -125,7 +125,7 @@ The following stages are executed:
 
 ![CreateSQL](https://github.com/coalesceio/Coalesce-Base-Node-Types---Advanced-Deploy/assets/7216836/0296abf8-0747-4ae8-8478-0782e5e2e545)
 
-### Redeployment with no changes 
+### Redeployment With No Changes 
 
 If the nodes are redeployed with no changes compared to previous deployment, then no stages are executed
 
@@ -262,7 +262,7 @@ The following stages are executed:
 | **View to table** |  Drop view <br/> Create or Replace Unpivot table/transient table |
 | **Table to View** |  Drop table/transient table<br/> Create Unpivot view |
 
-### Redeployment with no changes 
+### Redeployment With No Changes 
 
 If the nodes are redeployed with no changes compared to previous deployment, then no stages are executed
 
@@ -399,7 +399,7 @@ The following stages are executed:
 | **View to table** |  Drop view <br/> Create or Replace Pivot table/transient table |
 | **Table to View** |  Drop table/transient table<br/> Create Pivot view |
 
-### Redeployment with no changes 
+### Redeployment With No Changes 
 
 If the nodes are redeployed with no changes compared to previous deployment, then no stages are executed
 
