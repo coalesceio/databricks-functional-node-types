@@ -31,8 +31,8 @@ The Date Dimension node type has two configuration groups:
 |----------|-------------|
 | **Storage Location** | Storage Location where the WORK will be created |
 | **Node Type** | Name of template used to create node objects |
-| **Description** | A description of the node's purpose |
-| **Deploy Enabled** | If TRUE the node will be deployed / redeployed when changes are detected<br/> If FALSE the node will not be deployed or will be dropped during redeployment |
+| **Description** | A description of the Node's purpose |
+| **Deploy Enabled** | If TRUE the node will be deployed or redeployed when changes are detected<br/> If FALSE the node will not be deployed or will be dropped during redeployment |
 
 ##### Date Options
 
@@ -55,7 +55,7 @@ You can create the node as:
 |---------|-------------|
 | **Create As**| Table|
 | **Truncate Before** | Toggle: True/False<br/>This determines whether a table will be overwritten each time a task executes. **True**: Uses INSERT OVERWRITE<br/>**False**: Uses INSERT to append data |
-| **Insert Zero Key Record** | Toggle: True/False<br/>Insert Zero Key Record to Dimention if enabled |
+| **Insert Zero Key Record** | Toggle: True/False<br/>Insert Zero Key Record to Dimension if enabled |
 | **Business key** | Required column for Type 1 Dimensions |
 | **Default String Value** | If Insert Zero Key Record toggle is True then add a default value for columns with datatype string |
 | **Default Surrogate Key Value** | If Insert Zero Key Record toggle is True then add a default value for surrogate key column|
@@ -125,13 +125,13 @@ The following stages are executed:
 
 ![CreateSQL](https://github.com/coalesceio/Coalesce-Base-Node-Types---Advanced-Deploy/assets/7216836/0296abf8-0747-4ae8-8478-0782e5e2e545)
 
-### Redeployment with no changes 
+### Redeployment With No Changes 
 
-If the nodes are redeployed with no changes compared to previous deployment,then no stages are executed
+If the nodes are redeployed with no changes compared to previous deployment, then no stages are executed
 
 ### Date Dimension Deploy Undeployment
 
-If a Date Dimension Node of materialization type table/view are deleted from a Datespace, that Datespace is committed to Git and that commit deployed to a higher level environment then the DateTable in the target environment will be dropped.
+If a Date Dimension Node of materialization type table or view is deleted from a Workspace, that Workspace is committed to Git and that commit deployed to a higher level environment then the DateTable in the target environment will be dropped.
 
 This is executed in below stage:
 
@@ -144,12 +144,12 @@ This is executed in below stage:
 The [Unpivot node](https://docs.snowflake.com/en/sql-reference/constructs/unpivot#examples) in Coalesce rotates a table by transforming columns into rows. 
 UNPIVOT is not exactly the reverse of PIVOT because it cannot undo aggregations made by PIVOT.
 
-This operator can be used to transform a wide table (e.g. empid, jan_sales, feb_sales, mar_sales) into a narrower table (e.g. empid, month, sales).
+This operator can be used to transform a wide table (for example, empid, jan_sales, feb_sales, mar_sales) into a narrower table (for example, empid, month, sales).
 
 ### Unpivot limitations
 
 * It cannot reverse aggregations performed by PIVOT
-* It requires that all columns have the same data type.In case if the columns from source have diffrent data types,ensure the data types are type casted in an upstream node before adding a UNPIVOT node.
+* It requires that all columns have the same data type. In case if the columns from source have different data types, ensure the data types are type casted in an upstream node before adding a UNPIVOT node.
 * UNPIVOT cannot be used in dynamic tables or stored procedures
 * Ensure that your data is structured and formatted correctly, as any inconsistencies may affect the unpivoting process. It's important to check for any missing values, duplicate entries, or data types that are not compatible with the unpivot function.
 
@@ -167,12 +167,12 @@ Unpivot has three configuration groups:
 |--------------|-----------------|
 | **Storage Location** | (Required) Storage Location where the Pivot Table will be created |
 | **Node Type** | (Required) Name of template used to create node objects |
-| **Description** | A description of the node's purpose |
-| **Deploy Enabled** | If TRUE the node will be deployed/redeployed when changes are detected<br/>If FALSE the node will not be deployed or will be dropped during redeployment |
+| **Description** | A description of the Node's purpose |
+| **Deploy Enabled** | If TRUE the node will be deployed or redeployed when changes are detected<br/>If FALSE the node will not be deployed or will be dropped during redeployment |
 
  ![image](https://github.com/user-attachments/assets/edd67d5d-7216-429a-a292-2fe4980d1a9e)
 
-#### Unpivot general Options
+#### Unpivot General Options
 
 ![image](https://github.com/user-attachments/assets/3e607c04-f5c8-40ed-8da8-018a5455f520)
 
@@ -198,11 +198,11 @@ Unpivot has three configuration groups:
 
 * Add a Unpivot node on top of source node
 * Add the Unpivot column list ,value column,name column in config
-* When you choose the Unpivot and value dropdown,ensure that the textbox alongside the dropdown is entered with Column name.This textBox information is required once the Unpivot table structure is synced into Coalesce.
+* When you choose the Unpivot and value dropdown, ensure that the textbox alongside the dropdown is entered with Column name.This textBox information is required once the Unpivot table structure is synced into Coalesce.
 * The toggle 'Infer Structure of Unpivot Data' is required to be true when the node is created for the first time.
 * The toggle 'Single value column' is set to false, if you want a multi-dimensional Unpivot
-* Once the Unpivot table is created,the 'Re-Sync Columns' can be used to sync the structure of Unpivot table into Coalesce mapping grid.
-* After Re-sync,recreate the table with 'Infer Structure of Unpivot Data' set to false
+* Once the Unpivot table is created, the 'Re-Sync Columns' can be used to sync the structure of Unpivot table into Coalesce mapping grid.
+* After Re-sync, recreate the table with 'Infer Structure of Unpivot Data' set to false
   ![image](https://github.com/user-attachments/assets/79282085-e9b7-41e1-8bd2-68fdf98eeb00)
 * If the above works, it should be deployable as is. Deploy will simply take the columns and execute a create table.
 * Hit run to insert data into table keeping the 'Infer Structure of Pivot Data' set to false
@@ -213,8 +213,8 @@ Unpivot has three configuration groups:
 * Create table with ‘Infer UNPIVOT structure’ toggle enabled
 * Re-Sync columns to the mapping grid
 * Deploy with ‘Infer UNPIVOT structure’ toggle set to false
-* Repeat the above steps if you see changes in column of table during redeployment.It is fine to skip for change in materialization type,change in target location or change in node name
-* Ensure the new columns added or dropped are part of the inferred UNPIVOT structure and not added/dropped directly in the mapping grid.The deployment will succeed but insert will fail
+* Repeat the above steps if you see changes in column of table during redeployment. It is fine to skip for change in materialization type,change in target location or change in node name
+* Ensure the new columns added or dropped are part of the inferred UNPIVOT structure and not added/dropped directly in the mapping grid. The deployment will succeed but insert will fail
 
 > 📘 **Deployment**
 >
@@ -230,8 +230,7 @@ When deployed for the first time into an environment the Unpivot node of materia
 #### Unpivot Redeployment
 
 After the Unpivot node with materialization type table/view has been deployed for the first time into a target environment, subsequent deployments may result in either altering the Unpivot Table or recreating the Unpivot table.
-Unpivot
-#### Altering the  Table and Transient Tables
+#### Altering the Table and Transient Tables
 
 A few types of column or table changes will result in an ALTER statement to modify the Persistent Table in the target environment, whether these changes are made individually or all together:
 
@@ -254,7 +253,7 @@ The following stages are executed:
 
 | **Stage** | **Description** |
 |-----------|----------------|
-| **Create Unpivot View** | Creates a new view with upUnpivotd definition |
+| **Create Unpivot View** | Creates a new view with updated definition |
 
 #### Unpivot Drop and Recreate View/Table/Transient Table
 
@@ -263,13 +262,13 @@ The following stages are executed:
 | **View to table** |  Drop view <br/> Create or Replace Unpivot table/transient table |
 | **Table to View** |  Drop table/transient table<br/> Create Unpivot view |
 
-### Redeployment with no changes 
+### Redeployment With No Changes 
 
-If the nodes are redeployed with no changes compared to previous deployment,then no stages are executed
+If the nodes are redeployed with no changes compared to previous deployment, then no stages are executed
 
 ### Unpivot Deploy Undeployment
 
-If a Unpivot Node of materialization type table/view/transient table are deleted from a Unpivotspace, that Unpivotspace is committed to Git and that commit deployed to a higher level environment then the UnpivotTable in the target environment will be dropped.
+If a Unpivot Node of materialization type table, view, or transient table is deleted from a Workspace, that Workspace is committed to Git and that commit deployed to a higher level environment then the UnpivotTable in the target environment will be dropped.
 
 This is executed in below stage:
 
@@ -279,7 +278,7 @@ This is executed in below stage:
 
 ## Pivot
 
-Pivoting ia crucial feature of data transformation.The [Pivot node](https://learn.microsoft.com/en-us/azure/databricks/sql/language-manual/sql-ref-syntax-qry-select-pivot) in Coalesce transforms a table by turning the unique values from one column in the input expression into multiple columns and aggregating results where required on any remaining column values. This operation is specified in the `FROM` clause after the table name or subquery.  
+Pivoting is a crucial feature of data transformation.The [Pivot node](https://learn.microsoft.com/en-us/azure/databricks/sql/language-manual/sql-ref-syntax-qry-select-pivot) in Coalesce transforms a table by turning the unique values from one column in the input expression into multiple columns and aggregating results where required on any remaining column values. This operation is specified in the `FROM` clause after the table name or subquery.  
 
 It is especially useful for converting narrow tables, such as one with columns for `empid`, `month`, and `sales`, 
 into wider tables, for example, `empid`, `jan_sales`, `feb_sales`, and `mar_sales`.
@@ -300,8 +299,8 @@ Pivot has three configuration groups:
 |--------------|-----------------|
 | **Storage Location** | (Required) Storage Location where the Pivot Table will be created |
 | **Node Type** | (Required) Name of template used to create node objects |
-| **Description** | A description of the node's purpose |
-| **Deploy Enabled** | If TRUE the node will be deployed/redeployed when changes are detected<br/>If FALSE the node will not be deployed or will be dropped during redeployment |
+| **Description** | A description of the Node's purpose |
+| **Deploy Enabled** | If TRUE the node will be deployed or redeployed when changes are detected<br/>If FALSE the node will not be deployed or will be dropped during redeployment |
 
 #### Pivot General Options
 
@@ -322,8 +321,8 @@ Pivot has three configuration groups:
 | **Infer structure of Pivot table** | Toggle: True/False<br/> True,it is the first run and the pivot table structure is yet to be determined.False,when the pivot table is created and generated columns have been Re-synced in Coalesce|
 | **Pivot column**|Pivot column(Dropdown) <br/> Pivot column(textbox)<br/> The column from the source table or subquery that will be rotated and turned into new columns.|
 | **Value Column**|-Value Column(Dropdown) <br/> -Value Column(textbox)<br/> Columns to which you want to apply aggregation.<br/>-Aggregate Functions<br/>Aggregation you want to apply, like AVG, COUNT, MAX, MIN, and SUM.|
-|**Filter Column Values(comma separated list of column values-Ex 1,'North')**|Specified list of column values for the pivot column.For instance if quarter and region as pivot columns,then we can specify column value as 1,'North'|
-|**Alias for Filter Column Values(Ex Quarter_North)**|Specify an alias for the combined value of pivot columns.For instance if quarter and region as pivot columns,then Quarter1_North can be an alias|
+|**Filter Column Values(comma separated list of column values-Ex 1,'North')**|Specified list of column values for the pivot column.For instance if quarter and region as pivot columns, then you can specify column value as 1,'North'|
+|**Alias for Filter Column Values(Ex Quarter_North)**|Specify an alias for the combined value of pivot columns.For instance if quarter and region as pivot columns, then Quarter1_North can be an alias|
 
 ### Pivot node Usage
 
@@ -337,10 +336,10 @@ Pivot has three configuration groups:
   
   ![mul-pivot](https://github.com/user-attachments/assets/fb86f53b-3347-42d9-987c-8ddfa5ccb461)
   
-* When you choose the pivot and value dropdown,ensure that the textbox alongside the dropdown is entered with Column name.This textBox information is required once the pivot table structure is synced into Coalesce.
+* When you choose the pivot and value dropdown, ensure that the textbox alongside the dropdown is entered with Column name.This textBox information is required once the pivot table structure is synced into Coalesce.
 * The toggle 'Infer Structure of Pivot Data' is required to be true when the node is created for the first time.
-* Once the pivot table is created,the 'Re-Sync Columns' can be used to sync the structure of pivot table into Coalesce mapping grid.
-* After Re-sync,recreate the table with 'Infer Structure of Pivot Data' set to false
+* Once the pivot table is created, the 'Re-Sync Columns' can be used to sync the structure of pivot table into Coalesce mapping grid.
+* After Re-sync, recreate the table with 'Infer Structure of Pivot Data' set to false
 * If the above works, it should be deployable as is. Deploy will simply take the columns and execute a create table.
 * Hit run to insert data into table keeping the 'Infer Structure of Pivot Data' set to false
   
@@ -350,8 +349,8 @@ Pivot has three configuration groups:
 * Create table with ‘Infer PIVOT structure’ toggle enabled
 * Re-Sync columns to the mapping grid
 * Deploy with ‘Infer PIVOT structure’ toggle set to false
-* Repeat the above steps if you see changes in column of table during redeployment.It is fine to skip for change in materialization type,change in target location or change in node name
-* Ensure the new columns added or dropped are part of the inferred PIVOT structure and not added/dropped directly in the mapping grid.The deployment will succeed but insert will fail
+* Repeat the above steps if you see changes in column of table during redeployment. It is fine to skip for change in materialization type,change in target location or change in node name
+* Ensure the new columns added or dropped are part of the inferred PIVOT structure and not added/dropped directly in the mapping grid. The deployment will succeed but insert will fail
 > 📘 **Deployment**
 >
 > Ensure 'Infer Pivot structure' set to false before deployment
@@ -368,8 +367,7 @@ When deployed for the first time into an environment the Pivot node of materiali
 #### Pivot Redeployment
 
 After the Pivot node with materialization type table/view has been deployed for the first time into a target environment, subsequent deployments may result in either altering the Pivot Table or recreating the Pivot table.
-Pivot
-#### Altering the  Table and Transient Tables
+#### Altering the Table and Transient Tables
 
 A few types of column or table changes will result in an ALTER statement to modify the Pivot Table in the target environment, whether these changes are made individually or all together:
 
@@ -401,13 +399,13 @@ The following stages are executed:
 | **View to table** |  Drop view <br/> Create or Replace Pivot table/transient table |
 | **Table to View** |  Drop table/transient table<br/> Create Pivot view |
 
-### Redeployment with no changes 
+### Redeployment With No Changes 
 
-If the nodes are redeployed with no changes compared to previous deployment,then no stages are executed
+If the nodes are redeployed with no changes compared to previous deployment, then no stages are executed
 
 ### Pivot Deploy Undeployment
 
-If a Pivot Node of materialization type table/view/transient table are deleted from a workspace, that workspace is committed to Git and that commit deployed to a higher level environment then the PivotTable in the target environment will be dropped.
+If a Pivot Node of materialization type table, view, or transient table is deleted from a workspace, that workspace is committed to Git and that commit deployed to a higher level environment then the PivotTable in the target environment will be dropped.
 
 This is executed in below stage:
 
